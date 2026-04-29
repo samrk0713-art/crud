@@ -1,0 +1,310 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cute Animation</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+            text-align: center;
+            background: linear-gradient(135deg, #ffd6e7, #d6f0ff);
+        }
+
+        #maindive {
+            margin-top: 100px;
+        }
+
+        .message {
+            opacity: 0;
+            transform: translateX(-350px);
+            transition: all 4s ease;
+            font-size: 23px;
+            font-weight: bold;
+            color: #ff3399;
+            text-shadow: 0 0 10px rgba(255, 182, 193, 0.8);
+        }
+
+        .show {
+            opacity: 1 !important;
+            transform: translateX(0) !important;
+        }
+
+        .right {
+            transform: translateX(350px);
+            opacity: 0;
+        }
+
+        .fadeOut {
+            opacity: 0 !important;
+            transform: translateX(-200px);
+            transition: all 1s ease;
+        }
+
+        #msg2 {
+            margin-top: 30px;
+            color: #6a5acd;
+            font-size: 23px;
+        }
+
+        .buttons {
+            margin-top: 30px;
+            opacity: 0;
+            transition: opacity 2s ease;
+        }
+
+            .buttons.show {
+                opacity: 1;
+            }
+
+            .buttons button {
+                padding: 12px 25px;
+                margin: 10px;
+                border: none;
+                border-radius: 25px;
+                cursor: pointer;
+                font-size: 16px;
+                transition: 0.3s;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            }
+
+        .next {
+            background: linear-gradient(45deg, #ff66b2, #ff3385);
+            color: white;
+        }
+
+        .leave {
+            background: linear-gradient(45deg, #999, #666);
+            color: white;
+        }
+
+        .buttons button:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="maindive">
+        <div id="content">
+
+            <div id="msg1" class="message">
+                I knew you would see it 🐾 ✨<br>
+
+                It's good that u came, u deserve appreciation. ✨
+            </div>
+
+            <div id="msg2" class="message">
+                सत्कर्मेण शोभते जगतः प्रभा,<br>
+                यथा दीपो हरति तमसो नभा।<br>
+                सदा सफलः भवतु तव प्रयासः,<br>
+                सत्कार्ये हृदयं तव आनन्दमय। ✨👏
+            </div>
+
+            <div id="btns" class="buttons">
+                <button class="next" onclick="goNext()">Next ➡️</button>
+                <button class="leave" onclick="leave()">Leave ❌</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+
+        // 🐱 CAT IMAGES
+        let images = [
+            "Images/cute-cats.gif",
+            "Images/download1.jpg",
+            "Images/download2.jpg",
+            "Images/images2.jpg",
+             
+        ];
+
+        // LOAD
+        window.onload = function () {
+            setTimeout(()=>msg1.classList.add("show"),500);
+            setTimeout(()=>msg2.classList.add("show"),6000);
+            setTimeout(()=>btns.classList.add("show"),9000);
+        };
+
+        // QUESTION
+        function goNext(){
+            let content = document.getElementById("content");
+            content.classList.add("fadeOut");
+
+            setTimeout(()=>{
+                let random = images[Math.floor(Math.random() * images.length)];
+
+                content.innerHTML = `
+                    <div class="message right" id="q1">
+                       Answer the question... <br>
+                    Do you fear God or not?
+                    </div>
+
+                    <div class="buttons right" id="yesno">
+                        <button class="next" onclick="yesClick()">Yes 👍</button>
+                        <button class="leave" onclick="noClick()">No 👎</button>
+                    </div>
+
+                    <div class="message right" id="img">
+                        <img src="${random}" width="150">
+                    </div>
+                `;
+
+                content.classList.remove("fadeOut");
+
+                setTimeout(()=>q1.classList.add("show"),300);
+                setTimeout(()=>yesno.classList.add("show"),1000);
+                setTimeout(()=>img.classList.add("show"),2000);
+
+            },1000);
+        }
+
+        // YES
+        function yesClick(){
+            let content = document.getElementById("content");
+
+            content.classList.add("fadeOut");
+
+            setTimeout(()=>{
+                content.innerHTML = `
+                    <div class="message" id="yesMsg">
+                       Hey, you're scared 😄
+                    </div>
+                `;
+
+                content.classList.remove("fadeOut");
+
+                setTimeout(()=>yesMsg.classList.add("show"),300);
+
+                setTimeout(()=>{
+                    content.innerHTML += `
+                        <div class="buttons show">
+                            <button class="next" onclick="afterYes()">Next ➡️</button>
+                        </div>
+                    `;
+                },4500);
+
+            },1000);
+        }
+
+        // FINAL
+        function afterYes(){
+            let content = document.getElementById("content");
+            content.classList.add("fadeOut");
+
+            setTimeout(()=>{
+                let random = images[Math.floor(Math.random() * images.length)];
+
+                content.innerHTML = `
+                    <div class="message right" id="final1">
+                       You've made it this far, you deserve another round of applause.😄
+                    </div>
+
+                    <div class="message right" id="final2">
+                              सर्वभूतस्थमात्मानं सर्वभूतानि चात्मनि |<br>
+        सहृदयं सदा भवेत्, न द्वेषो न मोहः कर्तव्यः || 👏✨<br>
+        श्रमसन्तप्ते शरीरं विश्रामं न विस्मर। 👏✨<br>
+                    </div>
+
+                    <div class="message right" id="finalImg">
+                        <img src="${random}" width="170">
+                    </div>
+
+                    <div class="buttons right" id="finalBtn">
+                        <button class="next" onclick="lastClick()">My last question 😴</button>
+                    </div>
+                `;
+
+                content.classList.remove("fadeOut");
+
+                setTimeout(()=>final1.classList.add("show"),300);
+                setTimeout(()=>final2.classList.add("show"),2000);
+                setTimeout(()=>finalImg.classList.add("show"),3500);
+                setTimeout(()=>finalBtn.classList.add("show"),3000);
+
+            },1000);
+        }
+
+        // LAST
+        function lastClick(){
+            let content = document.getElementById("content");
+
+            content.classList.add("fadeOut");
+
+            setTimeout(()=>{
+                let random = images[Math.floor(Math.random() * images.length)];
+
+                content.innerHTML = `
+                    <div class="message" id="penMsg">
+                       When will you give me my pen? 😏🖊️
+                    </div
+
+                    <div class="message" id="lastImg">
+                        <img src="${random}" width="180">
+                    </div>
+                `;
+
+                content.classList.remove("fadeOut");
+
+                setTimeout(()=>penMsg.classList.add("show"),300);
+                setTimeout(()=>lastImg.classList.add("show"),2000);
+
+            },1000);
+        }
+
+        // NO
+        function noClick(){
+            let content = document.getElementById("content");
+
+            content.classList.add("fadeOut");
+
+            setTimeout(()=>{
+                content.innerHTML = `
+                    <div class="message" id="noMsg">
+                       I know , not afraid 😅 <br>
+                        but look completely...
+                    </div>
+
+                    <div class="buttons show">
+                        <button class="next" onclick="afterYes()">Next ➡️</button>
+                    </div>
+                `;
+
+                content.classList.remove("fadeOut");
+                setTimeout(()=>noMsg.classList.add("show"),300);
+
+            },1000);
+        }
+
+        // LEAVE
+        function leave(){
+            let content = document.getElementById("content");
+
+            content.classList.add("fadeOut");
+
+            setTimeout(()=>{
+                content.innerHTML = `
+                    <div class="message" id="leaveMsg">
+                        Watch it completely and then leave. 😅
+                    </div>
+
+                    <div class="buttons show">
+                        <button class="next" onclick="goNext()">Next ➡️</button>
+                    </div>
+                `;
+
+                content.classList.remove("fadeOut");
+
+                setTimeout(()=>leaveMsg.classList.add("show"),300);
+
+            },1000);
+        }
+
+    </script>
+
+</body>
+</html>

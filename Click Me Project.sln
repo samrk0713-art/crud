@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36915.13 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Click Me Project", "Click Me Project\Click Me Project.csproj", "{392D1AC4-D9D6-498B-8A9A-9839221AEFAD}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{392D1AC4-D9D6-498B-8A9A-9839221AEFAD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{392D1AC4-D9D6-498B-8A9A-9839221AEFAD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{392D1AC4-D9D6-498B-8A9A-9839221AEFAD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{392D1AC4-D9D6-498B-8A9A-9839221AEFAD}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {2F405E3C-C305-48AA-81F8-198CA3434369}
+	EndGlobalSection
+EndGlobal
